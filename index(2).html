@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The “DP” Games</title>
+<meta name="claude:search" content="Scoreboard for The “DP” Games, a Darwin Project tournament with ten players across three acts: 1v1, 2v2 and Double Down. Enter placements and kills per game, and points, overall standings and the official leaderboard update automatically.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Merriweather:ital,wght@0,700;0,900;1,700;1,900&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500;1,600;1,700;1,800;1,900&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--blue:#6EC6FF;--pink:#FF4F9A;--orange:#FFB52E;--grad:linear-gradient(90deg,#FF4F9A,#FFB52E);--ink:#000;--card:#fff;--mute:#3B3B4F;--sub:#FFE9F2;--line:#000;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#DCF0FF;min-height:100vh;color:var(--ink);font-family:"Montserrat","Helvetica Neue",Arial,sans-serif;font-weight:700;line-height:1.4}
+main{max-width:1000px;margin:0 auto;padding:26px 16px 60px}
+.pill{display:inline-block;max-width:100%;padding:14px 38px 18px;border:7px solid transparent;border-radius:999px;background:linear-gradient(#B5E0FF,#B5E0FF) padding-box,linear-gradient(90deg,#6EC6FF,#B5E0FF) border-box;box-shadow:0 0 0 4px #000,inset 0 0 0 4px #000}
+h1{margin:0;font-family:"Montserrat","Arial Black",Arial,sans-serif;font-weight:600;font-style:italic;font-size:clamp(2rem,8vw,4rem);line-height:1.05;color:#fff;-webkit-text-stroke:7px #000;paint-order:stroke fill;text-shadow:none;letter-spacing:.01em}
+.sub{margin:14px 0 0;display:inline-block;padding:0 4px;font-weight:900;font-style:italic}
+h2{font-size:1.3rem;font-weight:900;font-style:italic;margin:26px 0 10px;color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:3px 4px 0 rgba(0,40,90,.4)}
+.note{color:#000;margin:10px 0 0;max-width:68ch;font-weight:700}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:22px 0 16px}
+.tabs button{font:inherit;font-size:1.1rem;font-family:"Montserrat",Arial,sans-serif;font-weight:600;font-style:italic;cursor:pointer;border:4px solid #000;background:#B5E0FF;color:#000;border-radius:999px;padding:8px 18px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.tabs button[aria-selected=true]{background:#6EC6FF;color:#000}
+.hide{display:none}
+.wrap{overflow-x:auto;background:#B5E0FF;border:4px solid #000;border-radius:22px;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 9px;text-align:center;border-bottom:2px solid #000;white-space:nowrap}
+td{color:#000}
+th{font-size:1.1rem;font-weight:900;background:#6EC6FF;color:#000;border-bottom:2px solid #000}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#B5E0FF}
+th:first-child{background:#6EC6FF}
+tr:last-child td{border-bottom:0}
+tr:nth-child(even) td{background-color:#B5E0FF}
+input,select{font:inherit;font-weight:700;background:#fff;color:#000;border:3px solid #000;border-radius:10px;padding:5px}
+input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:#FF4F9A}
+input.name{width:130px}
+input.n{width:58px;text-align:center}
+select{width:62px}
+input:focus,select:focus,button:focus-visible{outline:none}
+.vd{border-right:3px solid #000}
+th.pl{text-align:center;font-size:1.15rem}
+.tot{font-weight:900;font-size:1.1rem;color:#6EC6FF;-webkit-text-stroke:4px #000;paint-order:stroke fill}
+.lb{list-style:none;margin:0;padding:0;background:#B5E0FF;border:4px solid #000;border-radius:22px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.lb li{display:flex;justify-content:space-between;gap:10px;padding:11px 18px;border-bottom:2px solid #000}
+.lb li:last-child{border-bottom:0}
+.lb li:first-child{background:#6EC6FF;font-weight:900;font-size:1.15rem}
+.r{display:inline-block;width:3.2em;font-weight:900}
+.tie{font-size:.8rem;border:2px solid #000;background:#fff;border-radius:99px;padding:1px 8px;margin-left:8px}
+.pt th,.pt td{padding:6px}
+label{font-weight:800}
+.note label{font-weight:800}
+#reset{font:inherit;font-weight:900;font-style:italic;cursor:pointer;border:4px solid #000;background:#fff;color:#000;border-radius:999px;padding:9px 20px;margin-top:22px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+table{table-layout:fixed}
+th.pl{width:19%}
+th,td{white-space:normal}
+input.name,select,input.n{width:100%;min-width:0}
+input.n::-webkit-inner-spin-button,input.n::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input.n{-moz-appearance:textfield}
+@media (max-width:760px){
+main{padding:18px 8px 50px}
+th{font-size:.6rem;padding:5px 1px}
+th.pl{font-size:.75rem}
+td{padding:5px 1px;font-size:.75rem}
+td:first-child{padding-left:3px}
+input,select{font-size:.72rem;padding:4px 0;border-width:2px;border-radius:6px}
+input.name{padding:4px 3px;text-align:left}
+select,input.n{text-align:center;text-align-last:center;-webkit-appearance:none;appearance:none}
+.vd{border-right-width:2px}
+.tot{font-size:.8rem;-webkit-text-stroke:3px #000}
+.wrap{border-width:3px;border-radius:14px}
+}
+body,th,td,h2,.sub,.r,label,.note,input,select,#reset,.lb li,.lb li:first-child,.tie{font-weight:600}
+tr+tr th:first-child{text-align:center;position:static}
+.tot{font-weight:600;-webkit-text-stroke:2px #000}
+</style>
+</head>
+<body>
+<main>
+<div class="pill"><h1>The “DP” Games</h1></div><div><span class="sub">Darwin Project Tournament</span></div>
+
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="panels"></div>
+<button id="reset">Clear all results</button>
+</main>
+<script>
+const N=10;
+const acts=[
+{name:"Act 1 · 1v1",games:5,place:[10,7,6,5,4,3,2,1,0,0],kill:3,max:10,tip:"Each player plays solo. Enter your placement (1–10) and kills."},
+{name:"Act 2 · 2v2",games:3,place:[10,7,5,3,0],kill:3,max:5,tip:"Teams of two, so five teams. Enter your team’s placement (1–5) and your own kills."},
+{name:"Act 3 · Double Down",games:2,place:[18,14,12,10,8,6,4,2,1,1],kill:5,max:10,tip:"Enter your placement (1–10) and kills."}
+];
+const players=Array.from({length:N},(_,i)=>"Player "+(i+1));
+const tb=Array(N).fill(0);
+const team=players.map((_,i)=>Math.floor(i/2)+1);
+let share=true;
+const data=acts.map(a=>Array.from({length:N},()=>Array.from({length:a.games},()=>({p:"",k:""}))));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const nm=i=>'<input class="name" data-nm="'+i+'" value="'+esc(players[i])+'" aria-label="Player '+(i+1)+' name">';
+function at(a,i){const A=acts[a];return data[a][i].reduce((s,c,g)=>{let k=+c.k||0;if(a===1&&share&&team[i])k=team.reduce((q,tm,j)=>q+(tm===team[i]?(+data[1][j][g].k||0):0),0);return s+(c.p?(A.place[c.p-1]||0):0)+k*A.kill},0)}
+function ov(i){return acts.reduce((s,_,a)=>s+at(a,i),0)}
+function actPanel(a){
+  const A=acts[a];
+  let h=(a===1?'<label style="display:block;margin-bottom:10px"><input type="checkbox" data-share="1"'+(share?' checked':'')+'> Teammates share kills</label>':'')+'<div class="wrap"><table><tr><th rowspan="2" class="vd pl">Player</th>'+(a===1?'<th rowspan="2" class="vd">Team</th>':'');
+  for(let g=0;g<A.games;g++)h+='<th colspan="2" class="vd">Game '+(g+1)+'</th>';
+  h+='<th rowspan="2">Total</th></tr><tr>'+'<th>Place</th><th class="vd">Kills</th>'.repeat(A.games)+'</tr>';
+  for(let i=0;i<N;i++){
+    h+='<tr><td class="vd">'+nm(i)+'</td>';
+    if(a===1){h+='<td class="vd"><select data-team="1" data-i="'+i+'" aria-label="Team"><option value="0">–</option>';for(let t=1;t<=5;t++)h+='<option'+(team[i]===t?' selected':'')+'>'+t+'</option>';h+='</select></td>'}
+    for(let g=0;g<A.games;g++){
+      h+='<td><select data-a="'+a+'" data-i="'+i+'" data-g="'+g+'" aria-label="Game '+(g+1)+' placement"><option value="">–</option>';
+      for(let p=1;p<=A.max;p++)h+='<option'+(String(data[a][i][g].p)===String(p)?' selected':'')+'>'+p+'</option>';
+      h+='</select></td><td class="vd"><input class="n" type="number" min="0" data-a="'+a+'" data-i="'+i+'" data-g="'+g+'" data-k="1" value="'+data[a][i][g].k+'" aria-label="Game '+(g+1)+' kills"></td>';
+    }
+    h+='<td class="tot" id="a'+a+'t'+i+'">0</td></tr>';
+  }
+  h+='</table></div><h2>Point distribution</h2><div class="wrap"><table class="pt"><tr><th>Placement</th>'+A.place.map((_,i)=>'<th>'+(i+1)+'</th>').join("")+'<th>Per kill</th></tr><tr><td>Points</td>'+A.place.map((p,i)=>'<td><input class="n" type="number" min="0" data-pa="'+a+'" data-pi="'+i+'" value="'+p+'" aria-label="Points for place '+(i+1)+'"></td>').join("")+'<td><input class="n" type="number" min="0" data-ka="'+a+'" value="'+A.kill+'" aria-label="Points per kill"></td></tr></table></div>';
+  return h;
+}
+function standPanel(){
+  let h='<div class="wrap"><table><tr><th class="pl vd">Player</th>'+acts.map(a=>'<th>'+a.name.split(" · ")[1]+'</th>').join("")+'<th>Overall</th></tr>';
+  for(let i=0;i<N;i++)h+='<tr data-r="'+i+'"><td class="vd">'+nm(i)+'</td>'+acts.map((_,a)=>'<td id="s'+a+'_'+i+'">0</td>').join("")+'<td class="tot" id="so'+i+'">0</td></tr>';
+  return h+'</table></div>';
+}
+function build(){
+  const names=[...acts.map(a=>a.name),"Overall standings"];
+  $("tabs").innerHTML=names.map((n,i)=>'<button role="tab" aria-selected="'+(i==0)+'" data-t="'+i+'">'+n+'</button>').join("");
+  $("panels").innerHTML=acts.map((_,a)=>'<section class="'+(a?"hide":"")+'" data-p="'+a+'">'+actPanel(a)+'</section>').join("")+'<section class="hide" data-p="3">'+standPanel()+'</section>';
+  render();
+}
+function render(){
+  for(let i=0;i<N;i++){
+    acts.forEach((_,a)=>{$("a"+a+"t"+i).textContent=at(a,i);$("s"+a+"_"+i).textContent=at(a,i)});
+    $("so"+i).textContent=ov(i);
+  }
+  const tbl=$("so0").closest("table");
+  const rows=[...tbl.querySelectorAll("tr[data-r]")];
+  const want=rows.slice().sort((x,y)=>ov(+y.dataset.r)-ov(+x.dataset.r)||x.dataset.r-y.dataset.r);
+  if(want.some((r,k)=>r!==rows[k]))want.forEach(r=>r.parentNode.appendChild(r));
+  const o=players.map((n,i)=>({n:n||"Player "+(i+1),t:ov(i),b:tb[i]})).sort((x,y)=>y.t-x.t||y.b-x.b);
+  const tied=(x,y)=>x&&y&&x.t===y.t&&x.b===y.b&&x.t>0;
+  if($("lb"))$("lb").innerHTML=o.map((p,k)=>'<li><span><span class="r">'+(k+1)+'.</span>'+esc(p.n)+(tied(p,o[k-1])||tied(p,o[k+1])?'<span class="tie">tied</span>':'')+'</span><span>'+p.t+' pts</span></li>').join("");
+}
+document.addEventListener("input",e=>{
+  const t=e.target,d=t.dataset;
+  if(d.nm!==undefined){players[d.nm]=t.value;document.querySelectorAll('[data-nm="'+d.nm+'"]').forEach(x=>{if(x!==t)x.value=t.value})}
+  else if(d.g!==undefined){const c=data[d.a][d.i][d.g];if(d.k)c.k=t.value;else{c.p=t.value;if(+d.a===1&&team[d.i])team.forEach((tm,j)=>{if(j!=d.i&&tm===team[d.i]){data[1][j][d.g].p=t.value;const s=document.querySelector('select[data-a="1"][data-i="'+j+'"][data-g="'+d.g+'"]');if(s)s.value=t.value}})}}
+  else if(d.team!==undefined)team[d.i]=+t.value;
+  else if(d.share!==undefined)share=t.checked;
+  else if(d.pa!==undefined)acts[d.pa].place[d.pi]=+t.value||0;
+  else if(d.ka!==undefined)acts[d.ka].kill=+t.value||0;
+  else if(d.tb!==undefined)tb[d.tb]=+t.value||0;
+  else return;
+  render();save();
+});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-t]");if(!b)return;
+  document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  document.querySelectorAll("[data-p]").forEach(s=>s.classList.toggle("hide",s.dataset.p!==b.dataset.t));
+});
+$("reset").onclick=()=>{data.forEach(a=>a.forEach(r=>r.forEach(c=>{c.p="";c.k=""})));tb.fill(0);build();save()};
+const KEY="dpgames-v1";
+function save(){try{localStorage.setItem(KEY,JSON.stringify({players,tb,team,share,data,pts:acts.map(a=>({place:a.place,kill:a.kill}))}))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){
+ if(s.players)s.players.forEach((n,i)=>{if(i<N)players[i]=n});
+ if(s.tb)s.tb.forEach((v,i)=>{tb[i]=v});
+ if(s.team)s.team.forEach((v,i)=>{team[i]=v});
+ if(typeof s.share==="boolean")share=s.share;
+ if(s.data)s.data.forEach((a,x)=>a.forEach((r,i)=>r.forEach((c,g)=>{if(data[x]&&data[x][i]&&data[x][i][g])Object.assign(data[x][i][g],c)})));
+ if(s.pts)s.pts.forEach((p,x)=>{if(acts[x]){acts[x].place=p.place;acts[x].kill=p.kill}});
+}}catch(e){}
+build();
+</script>
+</body>
+</html>
